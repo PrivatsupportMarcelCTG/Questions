@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarcelCTG – Frage stellen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Frage einreichen</h1>
+            <p>Stell deine Frage für Q&As, Shorts oder kommende YouTube-Videos.</p>
+        </header>
+
+        <form id="questionForm">
+            <div class="form-group">
+                <label>Wie möchtest du angezeigt werden?</label>
+                <div class="mode-toggle">
+                    <label class="mode-option">
+                        <input type="radio" name="identityMode" value="named" checked>
+                        <span>Mit Username (Gruß möglich)</span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="identityMode" value="anonymous">
+                        <span>Anonym bleiben</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group" id="usernameGroup">
+                <label for="username">Dein Username / Social-Tag</label>
+                <input type="text" id="username" placeholder="z.B. @deinname oder Kanalname" maxlength="50">
+                <small class="hint">Wenn du deinen Namen angibst, kannst du im Video oder auf Insta gegrüßt werden.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Wo soll die Frage beantwortet werden?</label>
+                <select id="category" required>
+                    <option value="" disabled selected>Bitte Kategorie wählen...</option>
+                    <option value="Allgemein">Allgemein / Community</option>
+                    <option value="Instagram">Instagram (Story / Reel)</option>
+                    <option value="TikTok">TikTok (Kurzvideo / Antwort)</option>
+                    <option value="YouTube Videos">YouTube Videos (Allgemein)</option>
+                    <option value="Geplante YouTube Videos">Geplante YouTube Videos (Projekt / Speziell)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="question">Deine Frage</label>
+                <textarea id="question" rows="5" placeholder="Schreib hier deine Frage rein..." required maxlength="1000"></textarea>
+                <div class="char-count"><span id="charCount">0</span> / 1000</div>
+            </div>
+
+            <button type="submit" id="submitBtn">Frage absenden</button>
+            <div id="statusMessage" class="status-message"></div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
